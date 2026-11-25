@@ -50,7 +50,9 @@
     @endif
 
     @if(in_array($order->status, ['pending','confirmed']))
-        <form style="display:inline" method="POST" action="{{ route('admin.orders.cancel',$order) }}">
+        <form style="display:inline" method="POST"
+              action="{{ route('admin.orders.cancel',$order) }}"
+              data-confirm="Batalkan pesanan dan kembalikan stok?">
             @csrf
             @method('PATCH')
             <button class="btn btn-danger">Batalkan &amp; Kembalikan Stok</button>
